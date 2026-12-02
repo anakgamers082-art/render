@@ -1,0 +1,22 @@
+{
+  "name": "render-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Web tools lokal untuk merender kode JavaScript dan Python menjadi video MP4 menggunakan FFmpeg dan Canvas.",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node -e \"const {execFileSync}=require('child_process'),fs=require('fs'),path=require('path'); const files=['server.js','config.js']; for(const d of ['src','public/js']){if(fs.existsSync(d)) for(const f of fs.readdirSync(d)) if(f.endsWith('.js')) files.push(path.join(d,f));} for(const f of files) execFileSync(process.execPath,['--check',f],{stdio:'inherit'}); console.log('Verifikasi sintaks selesai:', files.length, 'file');\"",
+    "lint": "node -e \"const {execFileSync}=require('child_process'),fs=require('fs'),path=require('path'); const files=['server.js','config.js']; for(const d of ['src','public/js']){if(fs.existsSync(d)) for(const f of fs.readdirSync(d)) if(f.endsWith('.js')) files.push(path.join(d,f));} for(const f of files) execFileSync(process.execPath,['--check',f],{stdio:'inherit'}); console.log('Lint sintaks OK:', files.length, 'file');\""
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "adm-zip": "^0.6.1",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "multer": "^2.5.0"
+  }
+}
+

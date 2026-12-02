@@ -1,0 +1,73 @@
+{
+  "id": "scr_mx52hj0t_7327fb1d",
+  "name": "main.js",
+  "language": "js",
+  "isZip": false,
+  "entry": "main.js",
+  "manifest": null,
+  "createdAt": "2026-12-01T19:05:35.117Z",
+  "updatedAt": "2026-12-01T19:07:07.723Z",
+  "lastAnalysis": {
+    "status": "ok",
+    "language": "js",
+    "entry": "main.js",
+    "legacyMode": false,
+    "meta": {
+      "title": "main.js",
+      "defaultDuration": 37,
+      "defaultFps": null,
+      "width": null,
+      "height": null,
+      "audio": null,
+      "legacy": false
+    },
+    "checks": [
+      {
+        "name": "FFmpeg & ffprobe",
+        "status": "ok",
+        "message": "ffmpeg version 4.4.2-0ubuntu0.22.04.1+esm17 Copyright (c) 2000-2021 the FFmpeg developers"
+      },
+      {
+        "name": "File Entry",
+        "status": "ok",
+        "message": "main.js (JavaScript)"
+      },
+      {
+        "name": "Pemeriksaan Keamanan Statis",
+        "status": "ok",
+        "message": "Aman (1 file dipindai)."
+      },
+      {
+        "name": "Dry-run & Kontrak",
+        "status": "ok",
+        "message": "Frame 0, tengah, akhir berhasil dirender (@napi-rs/canvas)."
+      },
+      {
+        "name": "Verifikasi Piksel",
+        "status": "ok",
+        "message": "Frame menghasilkan konten visual."
+      },
+      {
+        "name": "Deteksi Audio",
+        "status": "info",
+        "message": "Tidak ada audio terdeteksi (video akan dirender tanpa audio)."
+      }
+    ],
+    "warnings": [],
+    "errors": [],
+    "estimate": {
+      "msPerFrame": 40.59,
+      "totalSeconds": 56.3,
+      "estimatedSizeMb": 16.19,
+      "testedResolution": "1080x1920"
+    },
+    "audio": {
+      "detected": false,
+      "source": null,
+      "file": null,
+      "durationSec": 0,
+      "codec": null,
+      "valid": false
+    }
+  }
+}

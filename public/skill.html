@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill.md AI Video Editor - Render Studio</title>
+  <meta name="description" content="Unduh atau kirim skill.md AI Video Editing profesional untuk menghasilkan skrip video deterministik berkualitas studio di Render Studio." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </span>
+        <span>Render Studio</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="/">Render</a>
+        <a href="/gallery.html">Galeri</a>
+        <a href="/scripts.html">Script</a>
+        <a href="/skill.html" class="active">Skill.md</a>
+      </nav>
+      <div class="topbar-actions">
+        <a id="btn-download-top" href="/api/skill/download" download="skill.md" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Download skill.md</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Skill AI Video Editor (<span class="mono">skill.md</span>)</h1>
+        <p class="page-subtitle">Panduan skill editing video &amp; motion graphics tingkat senior/profesional. Unduh file atau kirim langsung ke AI favoritmu.</p>
+      </div>
+      <div class="row-wrap">
+        <a id="btn-download-skill" href="/api/skill/download" download="skill.md" class="btn btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Unduh skill.md</span>
+        </a>
+        <button type="button" id="btn-copy-raw" class="btn btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>Salin skill.md</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="stack">
+      <!-- Kirim ke AI -->
+      <section class="card card-monitor">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">Distribusi Skill AI</span>
+            <h2 class="card-title">Kirim Skill ke AI</h2>
+            <p class="card-desc">Bagikan file <span class="mono">skill.md</span> ke aplikasi AI, atau salin skill beserta brief video agar AI langsung membuatkan skrip siap render.</p>
+          </div>
+        </div>
+
+        <div class="stack stack-md">
+          <div class="field">
+            <label for="skill-brief-input">Permintaan Video untuk AI (opsional)</label>
+            <textarea id="skill-brief-input" class="textarea textarea-brief" placeholder="Contoh: Buatkan video promosi produk kopi modern rasio 9:16 resolusi 1080p durasi 12 detik 30fps dengan tipografi kinetik, efek kamera parallax, dan transisi antar scene yang halus."></textarea>
+          </div>
+
+          <div class="row-wrap">
+            <button type="button" id="btn-send-ai" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              <span>Kirim ke AI</span>
+            </button>
+            <button type="button" id="btn-copy-prompt" class="btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>Salin Skill + Permintaan</span>
+            </button>
+            <a id="btn-open-raw-md" href="/skill.md" target="_blank" rel="noopener" class="btn btn-ghost">Buka Raw /skill.md</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pratinjau Isi Skill.md -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">Dokumentasi &amp; Kontrak</span>
+            <h2 class="card-title">Isi Dokumen <span class="mono">skill.md</span></h2>
+            <p id="skill-meta-info" class="card-desc tabular">Memuat dokumen skill...</p>
+          </div>
+        </div>
+
+        <div class="skill-meta-bar">
+          <div class="tabs tabs-2" role="tablist">
+            <button type="button" class="tab-btn active" data-skill-tab="doc" role="tab" aria-selected="true">Tampilan Terstruktur</button>
+            <button type="button" class="tab-btn" data-skill-tab="raw" role="tab" aria-selected="false">Markdown Mentah</button>
+          </div>
+        </div>
+
+        <div id="skill-loading" class="stack stack-sm" role="status" aria-live="polite" aria-label="Memuat dokumen skill.md">
+          <div class="skeleton skeleton-row"></div>
+          <div class="skeleton skeleton-row"></div>
+        </div>
+
+        <div id="skill-doc-view" class="skill-doc hidden"></div>
+        <pre id="skill-raw-view" class="skill-code-view hidden"></pre>
+      </section>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <a href="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      <span>Render</span>
+    </a>
+    <a href="/gallery.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+      <span>Galeri</span>
+    </a>
+    <a href="/scripts.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+      <span>Script</span>
+    </a>
+    <a href="/skill.html" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+      <span>Skill.md</span>
+    </a>
+  </nav>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/skill.js"></script>
+</body>
+</html>

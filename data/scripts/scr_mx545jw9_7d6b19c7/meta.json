@@ -1,0 +1,73 @@
+{
+  "id": "scr_mx545jw9_7d6b19c7",
+  "name": "jhnz-cinematic-lyric-studio.zip",
+  "language": "js",
+  "isZip": true,
+  "entry": "jhnz-cinematic-lyric-studio/index.html",
+  "manifest": null,
+  "createdAt": "2026-12-01T19:52:15.619Z",
+  "updatedAt": "2026-12-01T20:06:38.642Z",
+  "lastAnalysis": {
+    "status": "ok",
+    "language": "js",
+    "entry": "jhnz-cinematic-lyric-studio/index.html",
+    "legacyMode": false,
+    "meta": {
+      "title": "JHNZ Cinematic Lyric Studio — 9:16 Engine",
+      "defaultDuration": null,
+      "defaultFps": null,
+      "width": 1080,
+      "height": 1920,
+      "audio": null,
+      "legacy": false
+    },
+    "checks": [
+      {
+        "name": "FFmpeg & ffprobe",
+        "status": "ok",
+        "message": "ffmpeg version 4.4.2-0ubuntu0.22.04.1+esm17 Copyright (c) 2000-2021 the FFmpeg developers"
+      },
+      {
+        "name": "File Entry",
+        "status": "ok",
+        "message": "jhnz-cinematic-lyric-studio/index.html (HTML5 Canvas · ZIP)"
+      },
+      {
+        "name": "Pemeriksaan Keamanan Statis",
+        "status": "ok",
+        "message": "Aman (2 file dipindai)."
+      },
+      {
+        "name": "Dry-run & Kontrak",
+        "status": "ok",
+        "message": "Frame 0, tengah, akhir berhasil dirender (@napi-rs/canvas)."
+      },
+      {
+        "name": "Verifikasi Piksel",
+        "status": "ok",
+        "message": "Frame menghasilkan konten visual."
+      },
+      {
+        "name": "Deteksi Audio",
+        "status": "info",
+        "message": "Tidak ada audio terdeteksi (video akan dirender tanpa audio)."
+      }
+    ],
+    "warnings": [],
+    "errors": [],
+    "estimate": {
+      "msPerFrame": 51.34,
+      "totalSeconds": 4.6,
+      "estimatedSizeMb": 0.58,
+      "testedResolution": "720x1280"
+    },
+    "audio": {
+      "detected": false,
+      "source": null,
+      "file": null,
+      "durationSec": 0,
+      "codec": null,
+      "valid": false
+    }
+  }
+}

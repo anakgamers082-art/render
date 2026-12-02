@@ -1,0 +1,78 @@
+{
+  "id": "scr_mx52yf1c_5c89fcc5",
+  "name": "output.zip",
+  "language": "js",
+  "isZip": true,
+  "entry": "index.html",
+  "manifest": {
+    "title": "jhnzlyrics-lyric-video-engine",
+    "fps": 30,
+    "width": 576,
+    "height": 576
+  },
+  "createdAt": "2026-12-01T19:18:43.122Z",
+  "updatedAt": "2026-12-01T19:27:12.815Z",
+  "lastAnalysis": {
+    "status": "ok",
+    "language": "js",
+    "entry": "index.html",
+    "legacyMode": false,
+    "meta": {
+      "title": "jhnzlyrics-lyric-video-engine",
+      "defaultDuration": 27.24,
+      "defaultFps": 30,
+      "width": 576,
+      "height": 576,
+      "audio": null,
+      "legacy": false
+    },
+    "checks": [
+      {
+        "name": "FFmpeg & ffprobe",
+        "status": "ok",
+        "message": "ffmpeg version 4.4.2-0ubuntu0.22.04.1+esm17 Copyright (c) 2000-2021 the FFmpeg developers"
+      },
+      {
+        "name": "File Entry",
+        "status": "ok",
+        "message": "index.html (HTML5 Canvas · ZIP)"
+      },
+      {
+        "name": "Pemeriksaan Keamanan Statis",
+        "status": "ok",
+        "message": "Aman (11 file dipindai)."
+      },
+      {
+        "name": "Dry-run & Kontrak",
+        "status": "ok",
+        "message": "Frame 0, tengah, akhir berhasil dirender (@napi-rs/canvas)."
+      },
+      {
+        "name": "Verifikasi Piksel",
+        "status": "ok",
+        "message": "Frame menghasilkan konten visual."
+      },
+      {
+        "name": "Deteksi Audio",
+        "status": "info",
+        "message": "Tidak ada audio terdeteksi (video akan dirender tanpa audio)."
+      }
+    ],
+    "warnings": [],
+    "errors": [],
+    "estimate": {
+      "msPerFrame": 8.43,
+      "totalSeconds": 8.6,
+      "estimatedSizeMb": 2.72,
+      "testedResolution": "576x576"
+    },
+    "audio": {
+      "detected": false,
+      "source": null,
+      "file": null,
+      "durationSec": 0,
+      "codec": null,
+      "valid": false
+    }
+  }
+}

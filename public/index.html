@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Render Studio - Render Kode ke Video</title>
+  <meta name="description" content="Render Studio: alat web offline untuk merender skrip JavaScript, Python, dan HTML5 Canvas ZIP menjadi video MP4 langsung di perangkat." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </span>
+        <span>Render Studio</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="/" class="active">Render</a>
+        <a href="/gallery.html">Galeri</a>
+        <a href="/scripts.html">Script</a>
+        <a href="/skill.html">Skill.md</a>
+      </nav>
+      <div class="topbar-actions">
+        <a href="/gallery.html" class="btn btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          <span>Buka Galeri</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Studio Render</h1>
+        <p class="page-subtitle">Ubah skrip JavaScript, Python, atau paket ZIP menjadi video MP4 langsung di perangkat.</p>
+      </div>
+      <div id="env-warning-banner" class="status-row warning compact hidden"></div>
+    </div>
+
+    <div class="workspace-grid">
+      <!-- Kolom Kiri: Sumber Skrip, Analisa, Konfigurasi, Audio -->
+      <div class="stack">
+        <!-- Sumber Skrip -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">Sumber Skrip</span>
+              <h2 class="card-title">Input &amp; Kode Proyek</h2>
+              <p class="card-desc">Upload file .js / .py / .zip, tempel kode, atau muat dari perpustakaan.</p>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="upload" role="tab" aria-selected="true">Upload</button>
+            <button type="button" class="tab-btn" data-tab="paste" role="tab" aria-selected="false">Tempel Kode</button>
+            <button type="button" class="tab-btn" data-tab="library" role="tab" aria-selected="false">Perpustakaan</button>
+          </div>
+
+          <!-- Tab Upload -->
+          <div id="panel-upload">
+            <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Pilih atau seret file skrip">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              </div>
+              <p id="dropzone-title" class="dropzone-title">Ketuk untuk pilih file atau seret ke sini</p>
+              <p class="dropzone-hint">Mendukung .js, .mjs, .py, dan .zip (maks. 50 MB)</p>
+              <input id="file-input" type="file" accept=".js,.mjs,.cjs,.py,.zip,application/zip,application/x-zip-compressed,application/octet-stream,text/javascript,application/javascript,text/x-python" class="hidden" />
+            </div>
+            <div id="upload-error-box" class="status-row error hidden mt-md"></div>
+
+            <div class="divider"></div>
+            <div class="row-between flex-wrap">
+              <span class="card-desc">Atau muat contoh siap pakai:</span>
+              <div class="row-wrap">
+                <select id="example-select" class="select select-compact" aria-label="Pilih contoh skrip"></select>
+                <button type="button" id="btn-load-example" class="btn btn-sm">Muat Contoh</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Tempel Kode -->
+          <div id="panel-paste" class="hidden">
+            <div class="stack stack-sm">
+              <div class="grid-2 grid-2-responsive">
+                <div class="field">
+                  <label for="paste-name">Nama Skrip</label>
+                  <input id="paste-name" type="text" class="input" placeholder="animasi-saya.js" />
+                </div>
+                <div class="field">
+                  <label for="paste-lang">Bahasa</label>
+                  <select id="paste-lang" class="select">
+                    <option value="js">JavaScript (Canvas)</option>
+                    <option value="py">Python (Pillow / Raw RGBA)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="paste-code">Kode Sumber</label>
+                <textarea id="paste-code" class="textarea" spellcheck="false" placeholder="module.exports = {&#10;  draw(ctx, t, frame, cfg) {&#10;    // gambar frame di sini&#10;  }&#10;};"></textarea>
+              </div>
+              <button type="button" id="btn-save-paste" class="btn btn-secondary-accent">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                <span>Simpan &amp; Muat Skrip</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab Perpustakaan -->
+          <div id="panel-library" class="hidden">
+            <div class="row-between mb-md">
+              <span class="card-desc">Pilih skrip tersimpan</span>
+              <button type="button" id="btn-refresh-lib" class="btn btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                <span>Muat Ulang</span>
+              </button>
+            </div>
+            <div id="library-quick-list" class="stack stack-sm quick-lib-list"></div>
+          </div>
+
+          <!-- Info Skrip Aktif + Tombol Analisa -->
+          <div id="active-script-bar" class="hidden">
+            <hr class="divider" />
+            <div class="active-script-pill row-between flex-wrap">
+              <div>
+                <div id="active-script-name" class="active-script-name">-</div>
+                <div id="active-script-meta" class="meta-line"></div>
+              </div>
+              <button type="button" id="btn-analyze" class="btn btn-primary btn-sm">Analisa Skrip</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hasil Analisa -->
+        <section id="analysis-card" class="card hidden">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">Validasi Kontrak</span>
+              <h2 class="card-title">Hasil Analisa</h2>
+              <p class="card-desc">Pemeriksaan keamanan, kontrak fungsi, estimasi kecepatan, dan trek audio.</p>
+            </div>
+          </div>
+          <div id="analysis-banner" class="status-row"></div>
+          <div id="analysis-estimate" class="meta-line tabular mt-md"></div>
+          <ul id="analysis-checks" class="check-list"></ul>
+        </section>
+
+        <!-- Setelan Render (Basic + Advanced Terpisah & Collapsible) -->
+        <section class="card">
+          <details class="card-collapse" open>
+            <summary class="card-head">
+              <div>
+                <span class="card-kicker">Komposisi &amp; Waktu</span>
+                <h2 class="card-title">Setelan Output</h2>
+                <p class="card-desc">Resolusi, rasio aspek, frame rate, dan durasi target.</p>
+              </div>
+              <svg class="card-collapse-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+
+            <div class="card-collapse-body stack stack-md">
+              <!-- Pengaturan Dasar -->
+              <div class="field">
+                <label for="setting-title">Judul Video (opsional)</label>
+                <input id="setting-title" type="text" class="input" placeholder="Otomatis dari nama atau meta skrip" />
+              </div>
+
+              <div class="grid-2 grid-2-responsive">
+                <div class="field">
+                  <label for="setting-aspect">Rasio Aspek</label>
+                  <select id="setting-aspect" class="select">
+                    <option value="9:16">9:16 (Vertikal / Shorts)</option>
+                    <option value="16:9">16:9 (Lanskap / YouTube)</option>
+                    <option value="1:1">1:1 (Persegi / Feed)</option>
+                    <option value="4:5">4:5 (Potret Feed)</option>
+                    <option value="custom">Custom (Manual)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="setting-resolution">Resolusi</label>
+                  <select id="setting-resolution" class="select">
+                    <option value="480">480p (SD · Cepat)</option>
+                    <option value="576">576p (Kompak)</option>
+                    <option value="720">720p (HD)</option>
+                    <option value="1080" selected>1080p (Full HD)</option>
+                    <option value="1440">1440p (2K QHD)</option>
+                    <option value="2160">2160p (4K UHD)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="computed-resolution-label" class="resolution-readout tabular">
+                Ukuran output: 1080 × 1920 px
+              </div>
+
+              <div id="custom-size-row" class="grid-2 hidden">
+                <div class="field">
+                  <label for="setting-width">Lebar (genap, 64–3840)</label>
+                  <input id="setting-width" type="number" class="input tabular" min="64" max="3840" step="2" value="1080" />
+                </div>
+                <div class="field">
+                  <label for="setting-height">Tinggi (genap, 64–3840)</label>
+                  <input id="setting-height" type="number" class="input tabular" min="64" max="3840" step="2" value="1920" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="setting-fps">FPS</label>
+                  <select id="setting-fps" class="select">
+                    <option value="24">24 fps (Sinematik)</option>
+                    <option value="30">30 fps (Standar)</option>
+                    <option value="60">60 fps (Halus)</option>
+                    <option value="custom">Custom (1–120)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="setting-duration">Durasi (detik)</label>
+                  <input id="setting-duration" type="number" class="input tabular" min="0.5" max="300" step="0.1" value="10" />
+                </div>
+              </div>
+
+              <div id="custom-fps-row" class="field hidden">
+                <label for="setting-fps-custom">FPS Custom (1–120)</label>
+                <input id="setting-fps-custom" type="number" class="input tabular" min="1" max="120" value="30" />
+              </div>
+
+              <div class="row-wrap">
+                <button type="button" id="btn-res-meta" class="btn btn-sm" disabled>Ikut Ukuran Skrip</button>
+                <button type="button" id="btn-dur-meta" class="btn btn-sm" disabled>Ikut Durasi Skrip</button>
+                <button type="button" id="btn-dur-audio" class="btn btn-sm" disabled>Ikut Panjang Audio</button>
+              </div>
+
+              <!-- Pengaturan Lanjutan (Terpisah agar form tetap ringkas) -->
+              <details id="advanced-settings-drawer" class="studio-drawer">
+                <summary>
+                  <span>Pengaturan Lanjutan (Kualitas &amp; Encoding)</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </summary>
+                <div class="stack stack-sm">
+                  <div class="field">
+                    <label for="setting-quality">Profil Kualitas</label>
+                    <select id="setting-quality" class="select">
+                      <option value="draft">Draft (CRF 30 · ultrafast)</option>
+                      <option value="normal">Normal (CRF 23 · veryfast)</option>
+                      <option value="high">Tinggi (CRF 18 · medium)</option>
+                      <option value="custom">Custom (CRF / Bitrate)</option>
+                    </select>
+                  </div>
+
+                  <div id="custom-quality-row" class="grid-3 hidden">
+                    <div class="field">
+                      <label for="setting-crf">CRF (0–51)</label>
+                      <input id="setting-crf" type="number" class="input tabular" min="0" max="51" value="23" />
+                    </div>
+                    <div class="field">
+                      <label for="setting-bitrate">Bitrate kbps (opsional)</label>
+                      <input id="setting-bitrate" type="number" class="input tabular" min="100" max="50000" placeholder="Otomatis" />
+                    </div>
+                    <div class="field">
+                      <label for="setting-preset">Preset x264</label>
+                      <select id="setting-preset" class="select">
+                        <option value="ultrafast">ultrafast</option>
+                        <option value="superfast">superfast</option>
+                        <option value="veryfast" selected>veryfast</option>
+                        <option value="faster">faster</option>
+                        <option value="fast">fast</option>
+                        <option value="medium">medium</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+        </section>
+
+        <!-- Lapisan Audio (Opsional & Collapsible) -->
+        <section class="card">
+          <details class="card-collapse" open>
+            <summary class="card-head">
+              <div>
+                <span class="card-kicker">Lapisan Audio</span>
+                <h2 class="card-title">Audio &amp; Mixing (Opsional)</h2>
+                <p class="card-desc">Deteksi otomatis dari ZIP/skrip, atau timpa dengan file audio lokal.</p>
+              </div>
+              <svg class="card-collapse-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+
+            <div class="card-collapse-body">
+              <div class="switch-row mb-sm">
+                <span class="switch-label">Sertakan audio dalam video output</span>
+                <label class="switch" title="Gunakan audio">
+                  <input id="audio-use-toggle" type="checkbox" checked aria-label="Aktifkan audio" />
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+
+              <div id="audio-status-box" class="status-row info">Tidak ada audio. Hasil akan dirender tanpa suara. Upload audio jika ingin menambahkan.</div>
+
+              <div class="row-wrap mt-md">
+                <input id="audio-file-input" type="file" accept="audio/*,.mp3,.mpeg,.mpga,.mp2,.wav,.m4a,.mp4,.ogg,.oga,.aac,.flac,.opus,.webm,.weba,.wma,.amr,audio/mpeg,audio/mp3,audio/x-mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/x-wav,audio/ogg,audio/aac,audio/flac,audio/opus,audio/webm,application/octet-stream" class="hidden" />
+                <button type="button" id="btn-upload-audio" class="btn btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                  <span>Upload Audio</span>
+                </button>
+                <button type="button" id="btn-remove-audio" class="btn btn-sm btn-danger hidden">Hapus Upload</button>
+              </div>
+
+              <audio id="audio-mini-player" class="audio-player hidden" controls></audio>
+
+              <div id="audio-options-grid" class="stack stack-sm hidden mt-md">
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="audio-fade-in">Fade In (detik)</label>
+                    <input id="audio-fade-in" type="number" class="input tabular" min="0" max="30" step="0.1" value="0" />
+                  </div>
+                  <div class="field">
+                    <label for="audio-fade-out">Fade Out (detik)</label>
+                    <input id="audio-fade-out" type="number" class="input tabular" min="0" max="30" step="0.1" value="0" />
+                  </div>
+                </div>
+                <div class="grid-2 grid-2-responsive">
+                  <div class="field">
+                    <label for="audio-volume">Volume (<span id="audio-volume-val" class="tabular">100</span>%)</label>
+                    <input id="audio-volume" type="range" class="range-input" min="0" max="200" step="5" value="100" />
+                  </div>
+                  <div class="field">
+                    <label for="audio-offset">Offset Mulai Audio (detik)</label>
+                    <input id="audio-offset" type="number" class="input tabular" min="0" step="0.1" value="0" />
+                  </div>
+                </div>
+                <div class="switch-row">
+                  <span class="switch-label">Ulang audio (loop) jika lebih pendek dari video</span>
+                  <label class="switch">
+                    <input id="audio-loop" type="checkbox" aria-label="Ulang audio" />
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+      </div>
+
+      <!-- Kolom Kanan (Sticky Desktop): Monitor Preview & Ekspor Master -->
+      <div class="stack workspace-sticky">
+        <!-- Monitor Preview -->
+        <section class="card card-monitor">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">Monitor Preview</span>
+              <h2 class="card-title">Layar Pratinjau</h2>
+              <p id="preview-audio-label" class="card-desc">Tanpa audio</p>
+            </div>
+            <div class="row-wrap">
+              <button type="button" id="btn-toggle-clip-mute" class="btn btn-sm hidden">Bisukan</button>
+              <button type="button" id="btn-preview-top" class="btn btn-secondary-accent btn-sm" disabled>Preview Video</button>
+            </div>
+          </div>
+
+          <div id="preview-legacy-note" class="status-row warning hidden">
+            <span>Mode Legacy (tanpa preview frame): skrip ini merender video sendiri saat tombol Render ditekan.</span>
+          </div>
+
+          <div id="preview-controls-wrap">
+            <div class="preview-stage">
+              <div id="preview-placeholder" class="preview-empty">
+                <div class="preview-empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </div>
+                <span>Muat dan analisa skrip untuk melihat preview frame tunggal atau klip video sesuai resolusi terpilih.</span>
+              </div>
+              <div id="preview-loading" class="preview-empty hidden" role="status" aria-live="polite">
+                <div class="preview-spinner" aria-hidden="true"></div>
+                <span>Sedang membuat preview video...</span>
+              </div>
+              <img id="preview-frame-img" class="hidden" alt="Preview frame tunggal" />
+              <video id="preview-clip-video" class="hidden" controls playsinline autoplay></video>
+            </div>
+
+            <div class="stack stack-sm mt-md">
+              <div class="row-between">
+                <span class="time-label">Scrubber Frame</span>
+                <span id="preview-time-label" class="mono time-value">0.0 dtk</span>
+              </div>
+              <input id="preview-time-slider" type="range" class="range-input" min="0" max="10" step="0.1" value="0" disabled aria-label="Posisi waktu preview frame" />
+
+              <div class="row-wrap">
+                <button type="button" id="btn-jump-start" class="btn btn-sm" disabled>Awal</button>
+                <button type="button" id="btn-jump-mid" class="btn btn-sm" disabled>Tengah</button>
+                <button type="button" id="btn-jump-end" class="btn btn-sm" disabled>Akhir</button>
+              </div>
+
+              <hr class="divider divider-compact" />
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="clip-start">Mulai Klip (detik)</label>
+                  <input id="clip-start" type="number" class="input tabular" min="0" step="0.5" value="0" />
+                </div>
+                <div class="field">
+                  <label for="clip-length">Panjang Klip (detik)</label>
+                  <input id="clip-length" type="number" class="input tabular" min="1" max="15" step="0.5" value="5" />
+                </div>
+              </div>
+
+              <div class="row-wrap">
+                <button type="button" id="btn-preview-clip" class="btn btn-secondary-accent btn-full btn-flex" disabled>Preview Video (1080×1920 · 24fps)</button>
+                <button type="button" id="btn-cancel-clip" class="btn btn-danger hidden">Batal</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ekspor Master / Render Final (Fokus Aksi Utama) -->
+        <section class="card card-monitor">
+          <div class="card-head">
+            <div>
+              <span class="card-kicker">Ekspor Master</span>
+              <h2 class="card-title">Render Final MP4</h2>
+              <p class="card-desc">Hasil akhir video H.264/MP4 tersimpan otomatis ke Galeri.</p>
+            </div>
+          </div>
+
+          <button type="button" id="btn-start-render" class="btn btn-primary btn-full btn-render-hero" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span>Mulai Render MP4</span>
+          </button>
+
+          <div id="render-progress-panel" class="hidden mt-lg">
+            <div class="row-between mb-sm">
+              <span id="job-status-text" class="progress-head">Menunggu antrian...</span>
+              <span id="job-percent-text" class="mono progress-head">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="job-progress-fill" class="progress-fill"></div>
+            </div>
+            <div id="job-metrics-text" class="meta-line tabular mt-sm"></div>
+
+            <div id="job-active-actions" class="row-wrap mt-md">
+              <button type="button" id="btn-cancel-render" class="btn btn-danger btn-sm">Batal Render</button>
+            </div>
+
+            <div id="job-done-actions" class="row-wrap hidden mt-md">
+              <a href="/gallery.html" class="btn btn-primary btn-sm">Buka di Galeri</a>
+              <a id="btn-download-result" href="#" class="btn btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download MP4</span>
+              </a>
+            </div>
+
+            <details class="log-details mt-md">
+              <summary>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                <span>Lihat Log Render &amp; FFmpeg</span>
+              </summary>
+              <div id="job-log-box" class="log-box"></div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <a href="/" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      <span>Render</span>
+    </a>
+    <a href="/gallery.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+      <span>Galeri</span>
+    </a>
+    <a href="/scripts.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+      <span>Script</span>
+    </a>
+    <a href="/skill.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+      <span>Skill.md</span>
+    </a>
+  </nav>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/render.js"></script>
+</body>
+</html>

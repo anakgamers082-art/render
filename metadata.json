@@ -1,0 +1,6 @@
+{
+  "name": "Render Studio",
+  "description": "Web tools lokal untuk merender kode JavaScript dan Python menjadi video MP4 menggunakan FFmpeg dan Canvas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

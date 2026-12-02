@@ -1,0 +1,10 @@
+{
+  "entry": "main.js",
+  "language": "js",
+  "title": "Lirik dengan Audio ZIP",
+  "duration": 6,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "audio": "assets/audio.mp3"
+}
